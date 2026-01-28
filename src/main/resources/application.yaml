@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: Back
+  config:
+    import: optional:file:.env[.properties]
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4} # https://platform.openai.com/docs/models
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small} # https://platform.openai.com/docs/guides/embeddings
+          dimensions: ${EMBEDDING_DIMENSIONS:1536} # 임베딩 모델이 지정한 차원을 지원해야됨
